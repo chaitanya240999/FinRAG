@@ -2,8 +2,7 @@ from pathlib import Path
 
 from sentence_transformers import SentenceTransformer, util
 
-from text_processor import clean_text, create_chunks
-
+from text_processor import clean_text, create_chunks_with_metadata
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
@@ -19,7 +18,7 @@ def load_chunks():
 
     cleaned_text = clean_text(raw_text)
 
-    chunks = create_chunks(cleaned_text)
+    chunks = create_chunks_with_metadata(cleaned_text)
 
     return chunks
 
@@ -48,9 +47,11 @@ def retrieve_chunks(question, chunks, model, chunk_embeddings, top_k=5):
         top_results.values,
         top_results.indices
     ):
+        chunk = chunks[int(index)]
         results.append({
             "score": float(score),
-            "text": chunks[int(index)]
+            "text": chunk["text"],
+            "section": chunk["section"],
         })
 
     return results
@@ -70,11 +71,13 @@ def main():
 
     print("Creating chunk embeddings...")
 
+    chunk_texts = [chunk["text"] for chunk in chunks]
+    
     chunk_embeddings = model.encode(
-        chunks,
+        chunk_texts,
         convert_to_tensor=True,
         show_progress_bar=True
-    )
+        )
 
     question = (
         "What risks does Apple face from its global supply chain?"
@@ -99,6 +102,7 @@ def main():
             f"(Similarity: {result['score']:.4f})"
         )
 
+        print("Section:", result["section"])
         print(result["text"])
 
         print("-" * 80)

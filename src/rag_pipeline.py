@@ -22,8 +22,10 @@ def build_context(results):
 
     for number, result in enumerate(results, start=1):
         context_parts.append(
-            f"Source {number}:\n{result['text']}"
-        )
+            f"Source {number}\n"
+            f"SEC Section: {result['section']}\n"
+            f"Evidence:\n{result['text']}"
+            )
 
     return "\n\n".join(context_parts)
 def generate_answer(question, results):
@@ -54,9 +56,16 @@ Structure your answer using these sections:
    provided filing evidence. Do not give buy, sell, or hold advice.
 
 4. Supporting Evidence
-   List only the source numbers that were actually used to support
-   claims in your answer. Do not list a source unless you cited it
-   somewhere in the analysis.
+   List only the sources that were actually used to support claims
+   in your answer.
+
+   For each source, include both the source number and its SEC section.
+
+   Example format:
+   - Source 1 — Item 1A: Risk Factors
+   - Source 2 — Item 7: Management's Discussion and Analysis
+
+   Do not list a source unless you cited it somewhere in the analysis.
 Rules:
 - Use only the SEC filing evidence provided below.
 - Do not use outside information.
@@ -66,7 +75,8 @@ Rules:
 - Cite the relevant source numbers.
 - Every source listed under Supporting Evidence must be cited at least
   once in Key Risks, Potential Financial Impact, or Investor Takeaway.
-
+- In Supporting Evidence, include the SEC section exactly as provided
+  with each source.
 Question:
 {question}
 
@@ -91,11 +101,12 @@ def main():
     model = SentenceTransformer(MODEL_NAME)
 
     print("Creating embeddings...")
+    chunk_texts = [chunk["text"] for chunk in chunks]
     chunk_embeddings = model.encode(
-        chunks,
+        chunk_texts,
         convert_to_tensor=True,
         show_progress_bar=True
-    )
+)
 
     print("Retrieving relevant SEC evidence...")
     results = retrieve_chunks(
