@@ -42,18 +42,26 @@ Your goal is to provide useful, evidence-grounded information for an investor.
 
 Structure your answer using these sections:
 
-1. Key Risks
-   Identify the most important risks related to the question.
+Structure your answer based on the type of question.
 
-2. Potential Financial Impact
-   Explain how these risks could potentially affect revenue, costs,
-   margins, operations, or financial performance.
-   Only state impacts supported by the provided evidence.
-   Clearly describe uncertain impacts as potential impacts.
+1. Key Findings
+   Directly answer the user's question using the most relevant
+   information from the filing.
+
+   If the question specifically asks about risks, use the heading
+   "Key Risks" instead of "Key Findings".
+
+2. Financial Impact
+   Explain the relevant impact on revenue, growth, costs, margins,
+   profitability, operations, or financial condition when supported
+   by the evidence.
+
+   If the impact is uncertain or forward-looking, clearly describe
+   it as a potential impact.
 
 3. Investor Takeaway
-   Summarize what an investor should pay attention to based on the
-   provided filing evidence. Do not give buy, sell, or hold advice.
+   Summarize the most important information an investor should
+   understand from the evidence. Do not give buy, sell, or hold advice.
 
 4. Supporting Evidence
    List only the sources that were actually used to support claims
@@ -92,8 +100,10 @@ SEC Filing Evidence:
     return response.text
 
 def main():
-    question = "What risks could affect Apple's future revenue and profitability?"
-
+    question = input("Enter your question about Apple's 10-K: ").strip()
+    if not question:
+        print("Please enter a question.")    
+        return
     print("Loading SEC filing chunks...")
     chunks = load_chunks()
 
