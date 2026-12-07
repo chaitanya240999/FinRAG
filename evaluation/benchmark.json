@@ -1,0 +1,36 @@
+{
+  "description": "FinRAG benchmark. relevant_items lists the 10-K Items where the answer is expected to be found; a retrieved chunk counts as relevant if its section is one of these Items. reference_answer is optional: fill it in by hand to enable correctness scoring.",
+  "questions": [
+    {"id": "aapl-01", "ticker": "AAPL", "category": "supply chain risk", "question": "What risks does Apple face from its global supply chain and manufacturing partners?", "relevant_items": ["1A"], "reference_answer": ""},
+    {"id": "aapl-02", "ticker": "AAPL", "category": "revenue drivers", "question": "What factors drove changes in Apple's total net sales this year?", "relevant_items": ["7"], "reference_answer": ""},
+    {"id": "aapl-03", "ticker": "AAPL", "category": "growth drivers", "question": "What were the main drivers of Apple's Services net sales growth?", "relevant_items": ["7"], "reference_answer": ""},
+    {"id": "aapl-04", "ticker": "AAPL", "category": "margins", "question": "How did Apple's gross margin percentage change and why?", "relevant_items": ["7"], "reference_answer": ""},
+    {"id": "aapl-05", "ticker": "AAPL", "category": "regulation", "question": "What legal or regulatory proceedings is Apple involved in, such as the Digital Markets Act?", "relevant_items": ["3", "1A", "8"], "reference_answer": ""},
+    {"id": "aapl-06", "ticker": "AAPL", "category": "capital return", "question": "How much did Apple return to shareholders through share repurchases and dividends?", "relevant_items": ["5", "7", "8"], "reference_answer": ""},
+
+    {"id": "msft-01", "ticker": "MSFT", "category": "AI risk", "question": "What are Microsoft's main risks related to artificial intelligence?", "relevant_items": ["1A"], "reference_answer": ""},
+    {"id": "msft-02", "ticker": "MSFT", "category": "growth drivers", "question": "What drove growth in Microsoft Cloud and Azure revenue?", "relevant_items": ["7"], "reference_answer": ""},
+    {"id": "msft-03", "ticker": "MSFT", "category": "capital investment", "question": "How much is Microsoft investing in datacenters and AI infrastructure, and how does it affect costs?", "relevant_items": ["7", "1A"], "reference_answer": ""},
+    {"id": "msft-04", "ticker": "MSFT", "category": "cybersecurity", "question": "How does Microsoft manage cybersecurity risk and who oversees it?", "relevant_items": ["1C", "1A"], "reference_answer": ""},
+    {"id": "msft-05", "ticker": "MSFT", "category": "competition", "question": "Who are Microsoft's main competitors in cloud and productivity software?", "relevant_items": ["1", "1A"], "reference_answer": ""},
+    {"id": "msft-06", "ticker": "MSFT", "category": "segments", "question": "How did operating income change across Microsoft's reportable segments?", "relevant_items": ["7", "8"], "reference_answer": ""},
+
+    {"id": "googl-01", "ticker": "GOOGL", "category": "revenue drivers", "question": "What drove changes in Alphabet's Google advertising revenue?", "relevant_items": ["7"], "reference_answer": ""},
+    {"id": "googl-02", "ticker": "GOOGL", "category": "regulation", "question": "What antitrust and regulatory risks does Alphabet face?", "relevant_items": ["1A", "3", "8"], "reference_answer": ""},
+    {"id": "googl-03", "ticker": "GOOGL", "category": "growth drivers", "question": "How is Google Cloud performing and what is driving its revenue and operating income?", "relevant_items": ["7"], "reference_answer": ""},
+    {"id": "googl-04", "ticker": "GOOGL", "category": "AI risk", "question": "What risks does Alphabet face from its investments in artificial intelligence?", "relevant_items": ["1A"], "reference_answer": ""},
+    {"id": "googl-05", "ticker": "GOOGL", "category": "capital investment", "question": "How much are Alphabet's capital expenditures and what are they used for?", "relevant_items": ["7"], "reference_answer": ""},
+
+    {"id": "amzn-01", "ticker": "AMZN", "category": "growth drivers", "question": "What drove growth in Amazon Web Services sales and operating income?", "relevant_items": ["7"], "reference_answer": ""},
+    {"id": "amzn-02", "ticker": "AMZN", "category": "competition", "question": "What competitive risks does Amazon describe?", "relevant_items": ["1A", "1"], "reference_answer": ""},
+    {"id": "amzn-03", "ticker": "AMZN", "category": "operations", "question": "What risks does Amazon face in its fulfillment network and operations?", "relevant_items": ["1A"], "reference_answer": ""},
+    {"id": "amzn-04", "ticker": "AMZN", "category": "liquidity", "question": "How did Amazon's operating cash flow and free cash flow change?", "relevant_items": ["7"], "reference_answer": ""},
+    {"id": "amzn-05", "ticker": "AMZN", "category": "international", "question": "How did Amazon's International segment perform?", "relevant_items": ["7"], "reference_answer": ""},
+
+    {"id": "nvda-01", "ticker": "NVDA", "category": "export controls", "question": "How do U.S. export controls affect NVIDIA's business, especially sales to China?", "relevant_items": ["1A", "7"], "reference_answer": ""},
+    {"id": "nvda-02", "ticker": "NVDA", "category": "revenue drivers", "question": "What drove NVIDIA's Data Center revenue growth?", "relevant_items": ["7"], "reference_answer": ""},
+    {"id": "nvda-03", "ticker": "NVDA", "category": "customer concentration", "question": "How concentrated is NVIDIA's revenue among its largest customers?", "relevant_items": ["1A", "7", "8"], "reference_answer": ""},
+    {"id": "nvda-04", "ticker": "NVDA", "category": "supply chain risk", "question": "What supply chain and manufacturing risks does NVIDIA face, including reliance on third-party foundries?", "relevant_items": ["1A"], "reference_answer": ""},
+    {"id": "nvda-05", "ticker": "NVDA", "category": "margins", "question": "How did NVIDIA's gross margin change and what affected it?", "relevant_items": ["7"], "reference_answer": ""}
+  ]
+}

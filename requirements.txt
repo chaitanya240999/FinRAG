@@ -3,3 +3,6 @@ beautifulsoup4
 sentence-transformers
 google-genai
 python-dotenv
+streamlit
+anthropic
+openai

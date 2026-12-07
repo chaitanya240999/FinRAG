@@ -1,4 +1,5 @@
-from pathlib import Path
+import os
+import sys
 
 import requests
 from bs4 import BeautifulSoup
@@ -6,8 +7,12 @@ from bs4 import BeautifulSoup
 
 # SEC requests should identify the application/contact.
 # Replace this placeholder with your own email before running.
+# Set SEC_USER_AGENT in .env to override.
 HEADERS = {
-    "User-Agent": "FinRAG project ckchirakala11@gmail.com",
+    "User-Agent": os.getenv(
+        "SEC_USER_AGENT",
+        "FinRAG project ckchirakala11@gmail.com"
+    ),
     "Accept-Encoding": "gzip, deflate",
 }
 
@@ -18,11 +23,8 @@ SEC_ARCHIVES_URL = (
     "{cik}/{accession}/{document}"
 )
 
-# Apple's SEC Central Index Key (CIK)
-APPLE_CIK = "0000320193"
-
-# Location where downloaded filings will be stored
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+# Supported companies and the data folder are shared with the rest of FinRAG
+from companies import COMPANIES, DATA_DIR  # noqa: E402
 
 
 def get_latest_10k(cik):
@@ -58,7 +60,7 @@ def get_latest_10k(cik):
     raise ValueError("No recent 10-K filing found.")
 
 
-def download_filing(cik, filing):
+def download_filing(cik, filing, ticker):
     """Download the 10-K and save readable text."""
 
     accession = filing["accession_number"].replace("-", "")
@@ -94,35 +96,60 @@ def download_filing(cik, filing):
     )
 
     output_file = DATA_DIR / (
-        f"AAPL_10K_{filing['filing_date']}.txt"
+        f"{ticker}_10K_{filing['filing_date']}.txt"
     )
-
     output_file.write_text(
         filing_text,
         encoding="utf-8"
-    )
+        )
+    return output_file
+
+
+def download_latest_10k(ticker):
+    """Find, download and save the latest 10-K for one ticker."""
+
+    company = COMPANIES[ticker]
+
+    print(f"\nFinding {company['name']}'s latest 10-K on SEC EDGAR...")
+
+    filing = get_latest_10k(company["cik"])
+
+    print("Filing date:", filing["filing_date"])
+    print("Accession number:", filing["accession_number"])
+
+    output_file = download_filing(company["cik"], filing, ticker)
+
+    print("Saved filing to:", output_file)
 
     return output_file
 
 
 def main():
+    """
+    Usage:
+        python sec_loader.py              # prompts for a ticker
+        python sec_loader.py AAPL MSFT    # specific tickers
+        python sec_loader.py all          # every supported company
+    """
 
-    print("Finding Apple's latest 10-K on SEC EDGAR...")
+    tickers = [arg.upper() for arg in sys.argv[1:]]
 
-    filing = get_latest_10k(APPLE_CIK)
+    if not tickers:
+        tickers = [
+            input(
+                f"Enter company ticker ({', '.join(COMPANIES)} or ALL): "
+            ).strip().upper()
+        ]
 
-    print("Filing date:", filing["filing_date"])
-    print(
-        "Accession number:",
-        filing["accession_number"]
-    )
+    if tickers == ["ALL"]:
+        tickers = list(COMPANIES)
 
-    output_file = download_filing(
-        APPLE_CIK,
-        filing
-    )
+    for ticker in tickers:
+        if ticker not in COMPANIES:
+            print(f"{ticker}: company not supported.")
+            continue
 
-    print("Saved filing to:", output_file)
+        download_latest_10k(ticker)
 
 
 if __name__ == "__main__":
